@@ -1,18 +1,19 @@
 import { useState } from 'react';
 
 const whatsappNumber = '919947503040';
+const asset = (name) => `${import.meta.env.BASE_URL}${name}`;
 const whatsappLink = (message = 'Hello Elegant Dental Care, I would like to book an appointment.') =>
   `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
 const treatments = [
-  { name: 'Dental Implants', image: '/service-implants.jpg', note: 'Restore a missing tooth' },
-  { name: 'Root-canal Treatment', image: '/service-root-canal.jpg', note: 'Care for a damaged tooth' },
-  { name: 'Dental Alignment', image: '/service-alignment.jpg', note: 'Braces and aligners' },
-  { name: 'Crowns & Bridges', image: '/service-crowns.jpg', note: 'Protect and restore teeth' },
-  { name: 'Dentures', image: '/service-dentures.jpg', note: 'Partial and complete options' },
-  { name: 'Restorative Dentistry', image: '/service-restorative.jpg', note: 'Fillings and extractions' },
-  { name: 'Tooth Sensitivity', image: '/service-sensitivity.jpg', note: 'Help for sensitive teeth' },
-  { name: 'Gum Disease', image: '/service-gum.jpg', note: 'Gum health treatments' },
+  { name: 'Dental Implants', image: 'service-implants.jpg', note: 'Restore a missing tooth' },
+  { name: 'Root-canal Treatment', image: 'service-root-canal.jpg', note: 'Care for a damaged tooth' },
+  { name: 'Dental Alignment', image: 'service-alignment.jpg', note: 'Braces and aligners' },
+  { name: 'Crowns & Bridges', image: 'service-crowns.jpg', note: 'Protect and restore teeth' },
+  { name: 'Dentures', image: 'service-dentures.jpg', note: 'Partial and complete options' },
+  { name: 'Restorative Dentistry', image: 'service-restorative.jpg', note: 'Fillings and extractions' },
+  { name: 'Tooth Sensitivity', image: 'service-sensitivity.jpg', note: 'Help for sensitive teeth' },
+  { name: 'Gum Disease', image: 'service-gum.jpg', note: 'Gum health treatments' },
 ];
 
 const reviews = [
@@ -39,7 +40,7 @@ export function App() {
       <header className="site-header">
         <div className="container site-header__inner">
           <a className="brand" href="#home" onClick={closeMenu} aria-label="Elegant Dental Care home">
-            <img src="/clinic-logo.png" alt="Elegant Dental Care & Implant Centre" />
+            <img src={asset('clinic-logo.png')} alt="Elegant Dental Care & Implant Centre" />
           </a>
           <button className="menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
             <span /><span /><span />
@@ -71,7 +72,7 @@ export function App() {
               <div className="hero__note"><i className="bi bi-clock" aria-hidden="true" />Appointments by phone or WhatsApp</div>
             </div>
             <div className="hero__visual">
-              <img className="hero__image" src="/clinic-team.png" alt="Dental care team with a patient at Elegant Dental Care" />
+              <img className="hero__image" src={asset('clinic-team.png')} alt="Dental care team with a patient at Elegant Dental Care" />
               <div className="hero__caption"><span className="hero__caption-mark"><i className="bi bi-heart-pulse" aria-hidden="true" /></span><span><strong>Care for every age</strong><small>Friendly, professional dental care</small></span></div>
               <div className="hero__sun" aria-hidden="true" />
             </div>
@@ -89,7 +90,7 @@ export function App() {
             <div className="treatment-grid">
               {treatments.map((treatment, index) => (
                 <a className="treatment-card" href={whatsappLink(`Hello, I would like to enquire about ${treatment.name}.`)} key={treatment.name} target="_blank" rel="noreferrer">
-                  <div className="treatment-card__image-wrap"><img src={treatment.image} alt="" loading="lazy" /><span className="treatment-card__number">0{index + 1}</span></div>
+                  <div className="treatment-card__image-wrap"><img src={asset(treatment.image)} alt="" loading="lazy" /><span className="treatment-card__number">0{index + 1}</span></div>
                   <div className="treatment-card__body"><div><h3>{treatment.name}</h3><p>{treatment.note}</p></div><span className="treatment-card__arrow"><i className="bi bi-arrow-up-right" aria-hidden="true" /></span></div>
                 </a>
               ))}
@@ -100,7 +101,7 @@ export function App() {
 
         <section className="dentist section" id="dentist">
           <div className="container dentist__inner">
-            <div className="dentist__portrait"><img src="/doctor-sajid.jpg" alt="Dr. Mohamed Sajid" loading="lazy" /><span className="dentist__portrait-label"><i className="bi bi-patch-check" aria-hidden="true" />Clinic profile</span></div>
+            <div className="dentist__portrait"><img src={asset('doctor-sajid.jpg')} alt="Dr. Mohamed Sajid" loading="lazy" /><span className="dentist__portrait-label"><i className="bi bi-patch-check" aria-hidden="true" />Clinic profile</span></div>
             <div className="dentist__copy">
               <span className="eyebrow">Meet your dentist <i /></span>
               <h2>Dr. Mohamed Sajid</h2>
@@ -148,7 +149,7 @@ export function App() {
       </main>
 
       <footer className="site-footer">
-        <div className="container site-footer__inner"><a href="#home" className="footer-brand"><img src="/clinic-logo.png" alt="Elegant Dental Care & Implant Centre" /></a><p>Dental care for the Vizhinjam community.</p><div className="footer-links"><a href="https://maps.app.goo.gl/PxemGN1Y1gHB8BYK8" target="_blank" rel="noreferrer">Location</a><a href="mailto:elegantdhc@gmail.com">Email</a><a href="tel:04712485550">Call</a></div><span className="copyright">© Elegant Dental Care &amp; Implant Centre</span></div>
+        <div className="container site-footer__inner"><a href="#home" className="footer-brand"><img src={asset('clinic-logo.png')} alt="Elegant Dental Care & Implant Centre" /></a><p>Dental care for the Vizhinjam community.</p><div className="footer-links"><a href="https://maps.app.goo.gl/PxemGN1Y1gHB8BYK8" target="_blank" rel="noreferrer">Location</a><a href="mailto:elegantdhc@gmail.com">Email</a><a href="tel:04712485550">Call</a></div><span className="copyright">© Elegant Dental Care &amp; Implant Centre</span></div>
       </footer>
       <div className="mobile-booking-bar"><a href="tel:04712485550" aria-label="Call clinic"><i className="bi bi-telephone" aria-hidden="true" /><span>Call</span></a><WhatsAppButton>Book an appointment</WhatsAppButton></div>
     </>
