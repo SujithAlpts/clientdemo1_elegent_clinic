@@ -1,0 +1,292 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #102337;
+  background: #fff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ink: #102337;
+  --muted: #657681;
+  --teal: #078d81;
+  --teal-dark: #057568;
+  --mint: #eaf7f4;
+  --sky: #eff8fb;
+  --line: #dce8e7;
+  --cream: #fbfaf6;
+  --serif: 'Playfair Display', Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+body, button, a { font-family: 'DM Sans', sans-serif; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { color: inherit; }
+.container { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+
+.utility-bar { background: #edf8f7; color: #31565d; font-size: 11px; letter-spacing: .015em; }
+.utility-bar__inner { min-height: 36px; display: flex; align-items: center; gap: 18px; }
+.utility-bar a { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.utility-bar a:hover { color: var(--teal-dark); }
+.utility-bar i { color: var(--teal); font-size: 13px; }
+.utility-divider { height: 16px; width: 1px; background: #cbdedc; }
+.utility-hours { margin-left: auto; white-space: nowrap; color: #597178; }
+
+.site-header { z-index: 20; position: sticky; top: 0; background: rgba(255,255,255,.96); border-bottom: 1px solid rgba(220,232,231,.75); backdrop-filter: blur(14px); }
+.site-header__inner { height: 80px; display: flex; align-items: center; justify-content: space-between; }
+.brand { width: 205px; flex: 0 0 auto; }
+.brand img { width: 100%; max-height: 67px; object-fit: contain; object-position: left center; }
+.main-nav { display: flex; align-items: center; gap: clamp(19px, 2.35vw, 35px); font-size: 13px; font-weight: 500; color: #233847; }
+.main-nav > a:not(.button) { position: relative; padding-block: 10px; }
+.main-nav > a:not(.button)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 3px; height: 2px; background: var(--teal); transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+.main-nav > a:not(.button):hover::after, .main-nav > a:not(.button):focus-visible::after { transform: scaleX(1); }
+.button { min-height: 48px; padding: 0 20px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; font-weight: 700; transition: transform .2s, background .2s, box-shadow .2s; white-space: nowrap; }
+.button:hover { transform: translateY(-2px); }
+.button--whatsapp { color: #fff; background: #089882; box-shadow: 0 8px 20px rgba(5,117,104,.16); }
+.button--whatsapp:hover { color: #fff; background: #067a70; box-shadow: 0 10px 24px rgba(5,117,104,.23); }
+.button--whatsapp > i:first-child { font-size: 17px; }
+.button__arrow { font-size: 12px; opacity: .85; }
+.button--outline { color: var(--ink); border: 1px solid #b9cecf; background: rgba(255,255,255,.74); }
+.button--outline:hover { background: #fff; border-color: var(--teal); }
+.nav-book { min-height: 43px; padding-inline: 17px; font-size: 12px; }
+.nav-book .button__arrow { display: none; }
+.menu-toggle { display: none; }
+
+.hero { overflow: hidden; position: relative; background: linear-gradient(112deg, #f3faf9 0%, #fbfcfa 48%, #f0f8fa 100%); }
+.hero__inner { min-height: 370px; display: grid; grid-template-columns: .94fr 1.06fr; align-items: center; gap: 32px; position: relative; z-index: 1; padding-block: 20px 32px; }
+.hero__copy { padding: 8px 0 0 16px; max-width: 500px; }
+.eyebrow { display: inline-flex; gap: 15px; align-items: center; color: #087c72; font-size: 11px; line-height: 1.3; font-weight: 700; text-transform: uppercase; letter-spacing: .2em; }
+.eyebrow i { width: 42px; height: 1px; background: #56b7ac; display: inline-block; }
+.hero h1 { margin: 25px 0 15px; font: 600 clamp(50px, 5.35vw, 72px)/1.03 var(--serif); letter-spacing: -.045em; color: #102337; }
+.hero__copy > p { max-width: 408px; margin: 0; color: #526674; font-size: 16px; line-height: 1.7; }
+.hero__actions { margin-top: 29px; display: flex; flex-wrap: wrap; gap: 12px; }
+.hero__note { display: flex; align-items: center; gap: 8px; margin-top: 23px; color: #768792; font-size: 11px; }
+.hero__note i { color: var(--teal); font-size: 13px; }
+.hero__visual { height: 292px; position: relative; margin-right: -34px; }
+.hero__image { width: 100%; height: 100%; object-fit: cover; object-position: 52% center; border-radius: 48% 8px 8px 8px; position: relative; z-index: 1; box-shadow: 0 18px 52px rgba(35,75,87,.11); }
+.hero__visual::before { content: ''; position: absolute; z-index: 0; width: 118px; height: 118px; border: 1px solid #9bd6cb; border-radius: 50%; top: -23px; right: 24px; }
+.hero__sun { position: absolute; z-index: 0; width: 86px; height: 86px; border-radius: 50%; background: #e6f4ef; left: -30px; bottom: -25px; }
+.hero__caption { position: absolute; z-index: 2; right: -6px; bottom: 24px; display: flex; align-items: center; gap: 12px; padding: 13px 20px 13px 13px; border-radius: 12px; background: #fff; box-shadow: 0 12px 35px rgba(26,65,74,.16); }
+.hero__caption-mark { width: 39px; height: 39px; display: grid; place-items: center; color: var(--teal); border-radius: 10px; background: var(--mint); font-size: 17px; }
+.hero__caption strong, .hero__caption small { display: block; }
+.hero__caption strong { color: var(--ink); font-size: 12px; }
+.hero__caption small { margin-top: 3px; color: var(--muted); font-size: 10px; }
+.hero__wash { height: 62px; position: absolute; z-index: 0; left: -2%; right: -2%; bottom: -40px; border-radius: 48% 52% 0 0/55% 50% 0 0; background: #fff; transform: rotate(-1.7deg); }
+
+.trust-strip { position: relative; z-index: 3; margin-top: -4px; }
+.trust-strip__inner { min-height: 104px; padding-inline: 40px; background: #fff; border: 1px solid #e6efed; border-radius: 14px; box-shadow: 0 10px 32px rgba(23,65,72,.055); display: flex; align-items: center; justify-content: space-around; }
+.trust-item { display: flex; align-items: center; gap: 14px; min-width: 210px; }
+.trust-icon { width: 43px; height: 43px; display: grid; place-items: center; color: var(--teal); background: #ecf8f5; border-radius: 50%; font-size: 19px; }
+.trust-item strong, .trust-item small { display: block; }
+.trust-item strong { color: var(--ink); font-size: 13px; font-weight: 700; }
+.trust-item small { margin-top: 4px; color: #71818a; font-size: 11px; }
+.trust-separator { width: 1px; height: 41px; background: var(--line); }
+
+.section { padding-block: 108px; }
+.treatments { padding-top: 52px; padding-bottom: 42px; }
+.section-heading { max-width: 660px; margin-bottom: 22px; }
+.section-heading--center { margin-inline: auto; text-align: center; }
+.eyebrow--center { justify-content: center; }
+.section-heading h2, .dentist__copy h2, .reviews__intro h2, .contact__intro h2 { margin: 15px 0 11px; color: var(--ink); font: 600 clamp(34px, 4vw, 47px)/1.14 var(--serif); letter-spacing: -.035em; }
+.section-heading > p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.treatment-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+.treatment-card { display: block; overflow: hidden; background: #fff; border: 1px solid #e4ecea; border-radius: 8px; transition: transform .22s, box-shadow .22s, border-color .22s; }
+.treatment-card:hover { transform: translateY(-5px); border-color: #b6d8d2; box-shadow: 0 13px 28px rgba(24,70,78,.1); }
+.treatment-card__image-wrap { height: 108px; position: relative; overflow: hidden; background: #eff7f7; }
+.treatment-card__image-wrap img { height: 100%; width: 100%; object-fit: cover; transition: transform .45s; }
+.treatment-card:hover .treatment-card__image-wrap img { transform: scale(1.045); }
+.treatment-card__number { position: absolute; right: 11px; top: 11px; background: rgba(255,255,255,.9); color: #517078; font-size: 9px; letter-spacing: .1em; padding: 6px 8px; border-radius: 99px; }
+.treatment-card__body { padding: 9px 12px; min-height: 58px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.treatment-card h3 { margin: 0; color: #183047; font-size: 14px; line-height: 1.35; font-weight: 700; }
+.treatment-card p { margin: 5px 0 0; color: #839098; font-size: 10px; line-height: 1.4; }
+.treatment-card__arrow { width: 29px; height: 29px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; color: var(--teal); background: var(--mint); font-size: 13px; }
+.treatments__cta { border-top: 1px solid var(--line); margin-top: 19px; padding-top: 14px; display: flex; justify-content: center; align-items: center; gap: 12px; color: #62737d; font-size: 12px; }
+.treatments__cta a, .text-link { color: #087c72; font-size: 12px; font-weight: 700; }
+.treatments__cta a i { margin-left: 5px; }
+.treatments__cta a:hover, .text-link:hover { color: #055d56; }
+
+.dentist { position: relative; overflow: hidden; padding-block: 42px; background: #f3f9f8; }
+.dentist__inner { min-height: 250px; display: grid; grid-template-columns: .94fr 1fr .35fr; align-items: center; gap: 65px; position: relative; }
+.dentist__portrait { width: min(100%, 250px); height: 250px; position: relative; justify-self: center; }
+.dentist__portrait::before { content: ''; position: absolute; width: calc(100% - 22px); height: calc(100% - 22px); left: 22px; top: 22px; border: 1px solid #92cbc3; border-radius: 48% 48% 8px 8px; }
+.dentist__portrait img { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; border-radius: 48% 48% 8px 8px; z-index: 1; filter: saturate(.84); }
+.dentist__portrait-label { position: absolute; z-index: 2; left: -17px; bottom: 22px; padding: 11px 14px; color: #1f544e; background: #fff; border-radius: 6px; box-shadow: 0 7px 24px rgba(27,67,71,.09); font-size: 10px; font-weight: 700; }
+.dentist__portrait-label i { color: var(--teal); margin-right: 7px; }
+.dentist__copy { max-width: 425px; }
+.dentist__copy h2 { margin-top: 20px; margin-bottom: 6px; font-size: clamp(34px, 3.5vw, 45px); }
+.dentist__credentials { margin: 0; color: #4f6973; font-size: 15px; }
+.dentist__credentials span { color: var(--teal); padding-inline: 4px; }
+.short-rule { height: 2px; width: 41px; margin: 22px 0 18px; background: #41aaa0; }
+.dentist__description { color: #354f5b; margin: 0 0 13px; font-size: 15px; line-height: 1.75; }
+.dentist__detail { color: #75858c; margin: 0 0 19px; font-size: 12px; line-height: 1.75; }
+.dentist__accent { align-self: end; justify-self: end; color: rgba(4,128,116,.23); text-align: center; padding-bottom: 15px; }
+.dentist__accent span { display: block; font: 600 76px/.95 var(--serif); letter-spacing: -.1em; }
+.dentist__accent small { display: block; margin-top: 6px; color: #73938e; font-size: 8px; line-height: 1.4; text-transform: uppercase; letter-spacing: .13em; }
+
+.reviews { padding-block: 48px; background: #fff; }
+.reviews__inner { display: grid; grid-template-columns: .68fr 1.32fr; gap: 74px; }
+.reviews__intro h2 { margin-bottom: 22px; }
+.reviews__content { padding-top: 4px; }
+.rating-line { display: flex; align-items: center; gap: 10px; color: #64747b; font-size: 12px; }
+.rating-line__stars { color: #e5a947; letter-spacing: .12em; font-size: 15px; }
+.rating-line strong { color: var(--ink); font-size: 17px; }
+.review-quotes { display: grid; grid-template-columns: 1fr; margin-top: 15px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.review-quotes blockquote { margin: 0; padding: 14px 0 12px; min-height: 117px; }
+.review-quotes blockquote:first-child { padding-left: 0; }
+.review-quotes blockquote:last-child { border-right: 0; }
+.quote-mark { color: #56b7ac; font: 600 39px/.8 var(--serif); }
+.review-quotes blockquote p { min-height: 38px; margin: 6px 0 9px; color: #274152; font: 500 17px/1.5 var(--serif); }
+.review-quotes cite { display: flex; align-items: center; gap: 7px; color: #829097; font-style: normal; font-size: 9px; }
+.google-g { font: 700 13px Arial, sans-serif; color: #4285f4; }
+.reviews__note { margin: 10px 0 0; color: #8a979d; font-size: 9px; }
+
+.contact { padding-block: 45px 49px; background: #f1f8f7; }
+.contact__inner { display: grid; grid-template-columns: .76fr 1.24fr; gap: 55px; align-items: center; }
+.contact__intro h2 { margin-bottom: 23px; font-size: clamp(36px, 4vw, 49px); }
+.contact__details { display: grid; grid-template-columns: 1fr 1fr .95fr; gap: 22px; }
+.contact-block { display: flex; align-items: flex-start; gap: 12px; padding-left: 19px; border-left: 1px solid #d0e2df; }
+.contact-icon { width: 33px; height: 33px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; color: var(--teal); background: #dff1ed; font-size: 14px; }
+.contact-block h3 { margin: 3px 0 11px; color: #17384a; font-size: 12px; }
+.contact-block p { margin: 0 0 12px; color: #566e78; font-size: 11px; line-height: 1.7; }
+.contact-block p + p { margin-top: 12px; }
+.contact-block p strong { color: #193d4b; font-size: 10px; }
+.contact-number { display: block; color: #526b74; font-size: 11px; line-height: 1.9; }
+.contact-number:hover { color: var(--teal); }
+.contact-block .text-link { font-size: 10px; }
+.site-footer { background: #102a3a; color: #e1eeed; }
+.site-footer__inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.footer-brand { width: 150px; flex: 0 0 auto; padding: 7px 9px; background: #fff; border-radius: 5px; }
+.footer-brand img { width: 100%; height: 40px; object-fit: contain; }
+.site-footer__inner > p { color: #a8bdc0; font-size: 10px; }
+.footer-links { display: flex; gap: 20px; color: #d6e4e3; font-size: 10px; }
+.footer-links a:hover { color: #7fd1c3; }
+.copyright { color: #8ea8ad; font-size: 9px; }
+.mobile-booking-bar { display: none; }
+
+a:focus-visible, button:focus-visible { outline: 3px solid #6bc7bd; outline-offset: 3px; }
+
+@media (max-width: 1020px) {
+  .container { width: min(100% - 48px, 920px); }
+  .main-nav { gap: 18px; font-size: 12px; }
+  .brand { width: 175px; }
+  .hero__visual { height: 278px; margin-right: -24px; }
+  .hero__inner { min-height: 360px; }
+  .trust-strip__inner { padding-inline: 20px; }
+  .trust-item { min-width: 190px; }
+  .treatment-card__image-wrap { height: 116px; }
+  .dentist__inner { gap: 39px; grid-template-columns: .9fr 1fr .22fr; }
+  .dentist__portrait { height: 255px; }
+  .dentist__accent { display: none; }
+  .contact__inner { gap: 28px; }
+  .contact__details { gap: 13px; }
+  .contact-block { padding-left: 12px; }
+}
+
+@media (max-width: 760px) {
+  html { scroll-padding-top: 72px; }
+  .container { width: calc(100% - 40px); }
+  .utility-bar__inner { min-height: 31px; justify-content: center; }
+  .utility-bar__inner > a:first-child, .utility-bar__inner > .utility-divider:first-of-type, .utility-hours { display: none; }
+  .utility-bar__inner { gap: 13px; }
+  .utility-bar { font-size: 10px; }
+  .site-header__inner { height: 70px; }
+  .brand { width: 174px; }
+  .brand img { max-height: 59px; }
+  .menu-toggle { width: 42px; height: 42px; border: 1px solid #dce8e7; background: #fff; border-radius: 9px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; cursor: pointer; }
+  .menu-toggle span { width: 17px; height: 1.5px; background: #214452; border-radius: 2px; transition: transform .2s; }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(6.5px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-6.5px) rotate(-45deg); }
+  .main-nav { position: absolute; display: none; top: 69px; left: 0; right: 0; padding: 13px 20px 20px; gap: 0; flex-direction: column; align-items: stretch; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 16px 24px rgba(14,48,57,.08); }
+  .main-nav--open { display: flex; }
+  .main-nav > a:not(.button) { padding: 13px 3px; border-bottom: 1px solid #edf2f1; }
+  .main-nav > a:not(.button)::after { display: none; }
+  .nav-book { margin-top: 14px; }
+  .hero__inner { min-height: initial; padding-block: 37px 54px; grid-template-columns: 1fr; gap: 26px; }
+  .hero__copy { max-width: 100%; padding-left: 0; }
+  .hero h1 { margin-top: 18px; font-size: clamp(49px, 14vw, 67px); }
+  .hero__copy > p { max-width: 410px; font-size: 14px; }
+  .hero__actions { margin-top: 22px; gap: 9px; }
+  .button { min-height: 46px; padding-inline: 16px; font-size: 11px; }
+  .hero__note { margin-top: 15px; }
+  .hero__visual { height: clamp(230px, 67vw, 350px); margin: 0 8px 0 0; }
+  .hero__image { border-radius: 43% 8px 8px 8px; }
+  .hero__caption { right: -7px; bottom: 14px; padding: 9px 13px 9px 9px; }
+  .hero__caption-mark { width: 33px; height: 33px; }
+  .hero__caption strong { font-size: 10px; }
+  .hero__caption small { font-size: 9px; }
+  .hero__visual::before { width: 83px; height: 83px; top: -16px; right: 13px; }
+  .hero__sun { width: 63px; height: 63px; left: -17px; bottom: -18px; }
+  .hero__wash { bottom: -48px; height: 58px; }
+  .section { padding-block: 72px; }
+  .treatments { padding-block: 57px 49px; }
+  .section-heading { margin-bottom: 27px; }
+  .section-heading h2, .dentist__copy h2, .reviews__intro h2, .contact__intro h2 { font-size: 36px; }
+  .section-heading > p { max-width: 380px; margin-inline: auto; font-size: 12px; }
+  .desktop-break { display: none; }
+  .treatment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .treatment-card__image-wrap { height: clamp(105px, 31vw, 145px); }
+  .treatment-card__body { min-height: 69px; padding: 11px 10px; }
+  .treatment-card h3 { font-size: 11px; }
+  .treatment-card p { font-size: 9px; }
+  .treatment-card__arrow { width: 25px; height: 25px; font-size: 11px; }
+  .treatment-card__number { top: 7px; right: 7px; font-size: 8px; }
+  .treatments__cta { flex-direction: column; gap: 8px; margin-top: 25px; text-align: center; font-size: 11px; }
+  .dentist { padding-block: 54px; }
+  .dentist__inner { grid-template-columns: 1fr; gap: 31px; }
+  .dentist__portrait { width: min(78%, 350px); height: clamp(260px, 78vw, 350px); justify-self: start; margin-left: 9px; }
+  .dentist__portrait-label { left: -9px; bottom: 13px; }
+  .dentist__copy { max-width: unset; }
+  .dentist__copy h2 { margin-top: 15px; font-size: 36px; }
+  .dentist__description { font-size: 14px; }
+  .dentist__detail { font-size: 11px; }
+  .reviews { padding-block: 57px; }
+  .reviews__inner { grid-template-columns: 1fr; gap: 27px; }
+  .reviews__intro h2 { margin-bottom: 13px; }
+  .rating-line { gap: 7px; font-size: 10px; }
+  .rating-line__stars { font-size: 13px; }
+  .rating-line strong { font-size: 15px; }
+  .review-quotes { grid-template-columns: 1fr; margin-top: 16px; }
+  .review-quotes blockquote, .review-quotes blockquote:first-child { min-height: unset; border-right: 0; border-bottom: 1px solid var(--line); padding: 15px 0 14px; display: grid; grid-template-columns: 30px 1fr; column-gap: 9px; }
+  .review-quotes blockquote:last-child { border-bottom: 0; }
+  .quote-mark { grid-row: span 2; font-size: 32px; }
+  .review-quotes blockquote p { min-height: unset; margin: 0 0 9px; font-size: 14px; }
+  .contact { padding-block: 54px 58px; }
+  .contact__inner { grid-template-columns: 1fr; gap: 33px; }
+  .contact__intro h2 { margin-top: 14px; margin-bottom: 20px; }
+  .contact__details { grid-template-columns: 1fr 1fr; gap: 25px 14px; }
+  .contact-block { padding-left: 10px; gap: 9px; }
+  .contact-icon { width: 29px; height: 29px; font-size: 12px; }
+  .contact-block--hours { grid-column: span 2; }
+  .contact-block h3 { font-size: 11px; }
+  .contact-block p, .contact-number { font-size: 10px; }
+  .site-footer { padding-bottom: 70px; }
+  .site-footer__inner { min-height: auto; padding-block: 24px; align-items: flex-start; flex-wrap: wrap; gap: 13px 17px; }
+  .footer-brand { width: 128px; }
+  .footer-brand img { height: 33px; }
+  .site-footer__inner > p { width: calc(100% - 150px); margin: 9px 0 0; font-size: 9px; }
+  .footer-links { order: 3; width: 100%; gap: 18px; padding-top: 11px; border-top: 1px solid rgba(255,255,255,.14); }
+  .copyright { order: 4; width: 100%; }
+  .mobile-booking-bar { z-index: 25; position: fixed; bottom: 0; left: 0; right: 0; display: flex; align-items: center; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); border-top: 1px solid #dce8e7; box-shadow: 0 -6px 19px rgba(27,63,69,.08); backdrop-filter: blur(12px); }
+  .mobile-booking-bar > a:first-child { height: 44px; width: 54px; border: 1px solid #c9ddda; border-radius: 999px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #087c72; font-size: 9px; gap: 1px; }
+  .mobile-booking-bar > a:first-child i { font-size: 14px; }
+  .mobile-booking-bar .button { flex: 1; min-height: 44px; font-size: 11px; }
+}
+
+@media (max-width: 375px) {
+  .container { width: calc(100% - 32px); }
+  .hero__actions { flex-direction: column; align-items: flex-start; }
+  .trust-strip__inner { grid-template-columns: 1fr; }
+  .contact__details { grid-template-columns: 1fr; }
+  .contact-block--hours { grid-column: auto; }
+  .utility-bar__inner > a:last-of-type { display: none; }
+  .utility-bar__inner > .utility-divider:last-of-type { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
